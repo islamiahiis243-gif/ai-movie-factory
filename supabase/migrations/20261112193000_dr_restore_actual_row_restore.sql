@@ -247,9 +247,9 @@ AS $fn$
 DECLARE v_table text;
 BEGIN
   FOREACH v_table IN ARRAY ARRAY['profiles', 'projects', 'project_settings', 'story_bibles', 'characters', 'story_concepts', 'seasons', 'episodes', 'scenes', 'script_versions', 'agent_project_configs', 'production_tasks', 'agent_execution_logs', 'assets', 'pipeline_jobs', 'pipeline_job_logs', 'export_packages', 'subscriptions', 'credit_transactions', 'payment_orders', 'workspaces', 'workspace_members', 'workspace_invites', 'marketplace_templates', 'creator_milestones', 'creator_media_kits', 'publishing_jobs', 'platform_oauth_tokens', 'oauth_state_transactions', 'creator_analytics_snapshots', 'creator_analytics_sync_jobs', 'credit_reservations', 'ai_usage_records', 'ott_channels', 'ott_series', 'ott_seasons', 'ott_episodes', 'ott_films', 'ott_cast_members', 'ott_access_passes', 'ott_viewer_subscriptions', 'ott_playback_sessions', 'ott_payment_orders', 'ott_payment_order_refunds', 'ott_transcoding_jobs'] LOOP
-    EXECUTE format('DELETE FROM dr_restore_test.%I', v_table);
+    EXECUTE format('DELETE FROM dr_restore_test.%I WHERE true', v_table);
   END LOOP;
-  DELETE FROM dr_restore_test.restore_audit;
+  DELETE FROM dr_restore_test.restore_audit WHERE true;
 END;
 $fn$;
 REVOKE ALL ON FUNCTION public.dr_restore_reset_target() FROM PUBLIC, anon, authenticated;
